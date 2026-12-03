@@ -2,62 +2,26 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOT Admin</title>
-<style>
-body { margin: 0; font-family: Arial; background: #f5f5f5; color: #111; }
-h1 { text-align: center; }
-.box { max-width: 600px; margin: 20px auto; padding: 0 15px; }
-.row { background: #fff; padding: 12px; margin: 8px 0; border-radius: 10px; }
-.row b { display: block; }
-input, button { padding: 10px; font-size: 16px; }
-button { background: #111; color: #fff; border: 0; border-radius: 8px; }
-.tot { background: #111; color: #fff; padding: 14px; border-radius: 10px; text-align: center; }
-</style>
+<meta name="viewport" content="width=device-width">
+<title>لوحة الأدمن</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="fb.js"></script>
+<style>.o{background:#1c1c1c;margin:10px;padding:12px;border-radius:10px;line-height:1.8}select{padding:6px;margin-top:6px}</style>
 </head>
 <body>
-<div class="box" id="login">
-<h1>DOT Admin</h1>
-<input id="pw" type="password" placeholder="الباسوورد">
-<button onclick="go()">دخول</button>
-</div>
-<div class="box" id="app" style="display:none">
-<h1>لوحة التحكم</h1>
-<div class="tot" id="tot"></div>
-<h3>الطلبات</h3>
-<div id="orders"></div>
-<h3>المرتجعات</h3>
-<div id="rets"></div>
-</div>
+<nav><h1>DOT</h1><a href="index.html">← المتجر</a></nav>
+<h3 class="t">الطلبات</h3>
+<div id="l">اكتب كلمة السر...</div>
 <script>
-var PASS = "dot123";
-var orders = [
-["أحمد - تيشيرت قطن", 250],
-["سارة - بنطلون جينز", 450],
-["محمد - هودي", 500],
-["منى - جاكيت جلد", 1200]
-];
-var rets = [
-["علي - قميص كاجوال", 350, "مقاس غلط"],
-["هبة - شورت", 200, "لون مختلف"]
-];
-function go() {
-if (document.getElementById("pw").value != PASS) { alert("الباسوورد غلط"); return; }
-document.getElementById("login").style.display = "none";
-document.getElementById("app").style.display = "block";
-var sum = 0, a = "", b = "", back = 0;
-for (var i = 0; i < orders.length; i++) {
-sum += orders[i][1];
-a += '<div class="row"><b>' + orders[i][0] + '</b>' + orders[i][1] + ' جنيه</div>';
-}
-for (var j = 0; j < rets.length; j++) {
-back += rets[j][1];
-b += '<div class="row"><b>' + rets[j][0] + '</b>' + rets[j][1] + ' جنيه - ' + rets[j][2] + '</div>';
-}
-document.getElementById("orders").innerHTML = a;
-document.getElementById("rets").innerHTML = b;
-document.getElementById("tot").innerHTML = "المبيعات " + sum + " | المرتجعات " + back + " | الصافي " + (sum - back) + " جنيه";
-}
+var S=["تم استلام الطلب","جاري التجهيز","خرج للتوصيل","تم التسليم"];
+var pw=prompt("كلمة السر");
+function ld(){if(!window.DB){setTimeout(ld,300);return}
+DB.listOrders().then(function(a){var h="";
+a.forEach(function(d){h+='<div class="o"><b>طلب '+d.id+'</b> - '+(d.name||"")+'<br>موبايل: '+d.phone+'<br>'+d.items.join("<br>")+'<br>'+(d.area||"")+' | الإجمالي: '+d.total+' جنيه<br><select onchange="DB.setStatus(\''+d.id+'\',+this.value)">';
+for(var i=0;i<4;i++)h+='<option value="'+i+'"'+(i==d.status?" selected":"")+'>'+S[i]+'</option>';
+h+="</select></div>"});
+document.getElementById("l").innerHTML=h||"مفيش طلبات لسه"}).catch(function(){document.getElementById("l").innerHTML="حصلت مشكلة"})}
+if(pw=="dot2026")ld();else document.getElementById("l").innerHTML="كلمة السر غلط";
 </script>
 </body>
 </html>
