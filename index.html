@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width">
 <title>دوت</title>
 <link rel="stylesheet" href="style.css">
-<style>.tab{margin:0 4px;padding:6px 14px;border:1px solid #111;border-radius:20px;color:#111;text-decoration:none;display:inline-block}.on{background:#111;color:#fff}.st{color:#f5a623;text-decoration:none;font-size:20px}#tabs{text-align:center;margin-top:15px}.wa{position:fixed;bottom:18px;left:18px;background:#25d366;color:#fff;text-decoration:none;padding:12px 18px;border-radius:30px;font-weight:bold;z-index:9}footer a{color:#e10600}.sv{margin:20px;padding:15px;background:#f6f6f6;text-align:center}</style>
 </head>
 <body>
-<header>
-<h1>DOT</h1>
-<p>أحدث الهدوم بأحسن سعر</p>
-</header>
-<div class="hero"><h2>أحدث الهدوم</h2><a class="order" href="#shop">تسوق الآن</a></div>
+<div class="bar">توصيل مجاني للطلبات فوق 1500 جنيه</div>
+<div class="pr">استخدم كود <b>DOT10</b> واحصل على خصم 10% فوق 500 جنيه</div>
+<nav><h1>DOT</h1><div><a href="#shop">المتجر</a><a href="#sv">تواصل معنا</a><button class="cb" onclick="tg()">السلة (<span id="cn">0</span>)</button></div></nav>
+<div class="hero"><h2>أحدث الهدوم</h2><p>أحسن سعر وتوصيل لحد بابك</p><a class="order" href="#shop">تسوق الآن</a></div>
+<div class="tr"><span>🚚 توصيل سريع</span><span>✔ جودة مضمونة</span><span>↩ استبدال 14 يوم</span></div>
+<h3 class="t">المنتجات</h3>
 <div id="tabs"></div>
+<div class="bx"><input id="q" placeholder="دوّر على منتج..." oninput="show()"><select id="so" onchange="show()"><option value="">الأكثر صلة</option><option value="a">السعر الأقل</option><option value="d">السعر الأعلى</option></select></div>
+<div id="cnt"></div>
 <div class="grid" id="shop"></div>
-<div id="inv"><h3>فاتورتك</h3><div id="lines"></div><div class="ln"><span>التوصيل <select id="z" onchange="draw()"><option value="60">مدينة نصر</option><option value="60">مصر الجديدة</option><option value="80">المعادي</option></select></span><span id="dl"></span></div><div class="ln"><b>الإجمالي</b><b><span id="tot"></span> جنيه</b></div><a class="order" href="#" onclick="send();return false">اطلب الكل</a></div>
-<div class="sv"><h3>خدمة العملاء</h3><p>كلمنا على واتساب في أي وقت</p><a class="order" href="https://wa.me/201155534701">تواصل معنا</a><p>الاستبدال والاسترجاع خلال 14 يوم من الاستلام</p></div>
+<div id="inv"><a href="#" class="x" onclick="tg();return false">✕ إغلاق</a><h3>سلتك</h3><div id="lines"></div><div class="pg"><div id="pb"></div></div><small id="fm"></small><div class="ln"><span>التوصيل <select id="z" onchange="draw()"><option value="60">مدينة نصر</option><option value="60">مصر الجديدة</option><option value="80">المعادي</option></select></span><span id="dl"></span></div><div class="ln"><span>كود خصم <input id="pc"> <a href="#" onclick="cd();return false">تطبيق</a></span><span id="ds"></span></div><div class="ln"><b>الإجمالي</b><b><span id="tot"></span> جنيه</b></div><a class="order" href="#" onclick="send();return false">إتمام الطلب</a></div>
+<h3 class="t">ليه تختارنا</h3>
+<div class="wy"><div>🚚<br>توصيل سريع</div><div>👕<br>خامات ممتازة</div><div>💬<br>دعم على واتساب</div><div>↩<br>استبدال سهل</div></div>
+<div class="sv" id="sv"><h3>خدمة العملاء</h3><p>كلمنا على واتساب في أي وقت</p><a class="order" href="https://wa.me/201155534701">تواصل معنا</a><p>الاستبدال والاسترجاع خلال 14 يوم من الاستلام</p></div>
 <section class="team">
 <h3>فريق القيادة</h3>
 <div class="member"><b>Amr Mohamed</b><span>CEO</span></div>
@@ -32,4 +36,4 @@
 <a class="wa" href="https://wa.me/201155534701">اطلب على واتساب</a>
 <script src="script.js"></script>
 </body>
-</html>
+  </html>
