@@ -14,13 +14,13 @@
 <div id="l">اكتب كلمة السر...</div>
 <script>
 var S=["تم استلام الطلب","جاري التجهيز","خرج للتوصيل","تم التسليم"];
-var pw=prompt("كلمة السر");
+var pw=localStorage.ap;if(pw!="dot2026"){pw=prompt("كلمة السر");if(pw=="dot2026")localStorage.ap=pw}
 function ld(){if(!window.DB){setTimeout(ld,300);return}
 DB.listOrders().then(function(a){var h="";
 a.forEach(function(d){h+='<div class="o"><b>طلب '+d.id+'</b> - '+(d.name||"")+'<br>موبايل: '+d.phone+'<br>'+d.items.join("<br>")+'<br>'+(d.area||"")+' | الإجمالي: '+d.total+' جنيه<br><select onchange="DB.setStatus(\''+d.id+'\',+this.value)">';
 for(var i=0;i<4;i++)h+='<option value="'+i+'"'+(i==d.status?" selected":"")+'>'+S[i]+'</option>';
 h+="</select></div>"});
-document.getElementById("l").innerHTML=h||"مفيش طلبات لسه"}).catch(function(){document.getElementById("l").innerHTML="حصلت مشكلة"})}
+document.getElementById("l").innerHTML=h||"مفيش طلبات لسه"}).catch(function(e){document.getElementById("l").innerHTML="حصلت مشكلة: "+e.message})}
 if(pw=="dot2026")ld();else document.getElementById("l").innerHTML="كلمة السر غلط";
 </script>
 </body>
