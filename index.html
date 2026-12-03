@@ -6,11 +6,12 @@
 <title>دوت</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="more.css">
+<style>nav{flex-wrap:wrap;gap:6px}nav a{font-size:14px;margin-left:8px}#gb input{width:100%;margin:3px 0;box-sizing:border-box}</style>
 </head>
 <body>
 <div class="bar">توصيل مجاني للطلبات فوق 1500 جنيه</div>
 <div class="pr">استخدم كود <b>DOT10</b> واحصل على خصم 10% فوق 500 جنيه</div>
-<nav><h1>DOT</h1><div><a href="#shop">المتجر</a><a href="#sv">تواصل معنا</a><button class="cb" onclick="tg()">السلة (<span id="cn">0</span>)</button></div></nav>
+<nav><h1>DOT</h1><div><a href="#shop">المتجر</a><a href="about.html">حكايتنا</a><a href="#sv">تواصل معنا</a><a href="track.html">تابع طلبك</a><a href="https://instagram.com/moatz_abo_elsou3d">Instagram</a><button class="cb" id="lg" onclick="lang()">English</button> <button class="cb" onclick="tg()">السلة (<span id="cn">0</span>)</button></div></nav>
 <div class="hero"><h2>أحدث الهدوم</h2><p>أحسن سعر وتوصيل لحد بابك</p><a class="order" href="#shop">تسوق الآن</a></div>
 <div class="tr"><span>🚚 توصيل سريع</span><span>✔ جودة مضمونة</span><span>↩ استبدال 14 يوم</span></div>
 <h3 class="t">المنتجات</h3>
@@ -18,7 +19,7 @@
 <div class="bx"><input id="q" placeholder="دوّر على منتج..." oninput="show()"><select id="so" onchange="show()"><option value="">الأكثر صلة</option><option value="a">السعر الأقل</option><option value="d">السعر الأعلى</option></select></div>
 <div id="cnt"></div>
 <div class="grid" id="shop"></div>
-<div id="inv"><a href="#" class="x" onclick="tg();return false">✕ إغلاق</a><h3>سلتك</h3><div id="lines"></div><div class="pg"><div id="pb"></div></div><small id="fm"></small><div class="ln"><span>التوصيل <select id="z" onchange="draw()"><option value="60">مدينة نصر</option><option value="60">مصر الجديدة</option><option value="80">المعادي</option></select></span><span id="dl"></span></div><div class="ln"><span>كود خصم <input id="pc"> <a href="#" onclick="cd();return false">تطبيق</a></span><span id="ds"></span></div><div class="ln"><b>الإجمالي</b><b><span id="tot"></span> جنيه</b></div><a class="order" href="#" onclick="send();return false">إتمام الطلب</a></div>
+<div id="inv"><a href="#" class="x" onclick="tg();return false">✕ إغلاق</a><h3>سلتك</h3><div id="lines"></div><div class="pg"><div id="pb"></div></div><small id="fm"></small><div class="ln"><span>التوصيل <select id="z" onchange="draw()"><option value="60">مدينة نصر</option><option value="60">مصر الجديدة</option><option value="80">المعادي</option></select></span><span id="dl"></span></div><div class="ln"><span>كود خصم <input id="pc"> <a href="#" onclick="cd();return false">تطبيق</a></span><span id="ds"></span></div><div class="ln"><label><input type="checkbox" id="gf" onchange="g('gb').style.display=this.checked?'block':'none'"> ابعتها هدية</label></div><div id="gb" style="display:none"><input id="gn" placeholder="اسم المستلم"><input id="gp" placeholder="رقم المستلم"><input id="gm" placeholder="رسالة الهدية"></div><div class="ln"><b>الإجمالي</b><b><span id="tot"></span> جنيه</b></div><a class="order" href="#" onclick="send();return false">إتمام الطلب</a></div>
 <h3 class="t">ليه تختارنا</h3>
 <div class="wy"><div>🚚<br>توصيل سريع</div><div>👕<br>خامات ممتازة</div><div>💬<br>دعم على واتساب</div><div>↩<br>استبدال سهل</div></div>
 <h3 class="t">تابعنا على انستجرام</h3>
