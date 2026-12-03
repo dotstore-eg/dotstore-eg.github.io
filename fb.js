@@ -1,5 +1,5 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,doc,setDoc,getDoc,addDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,addDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 var app=initializeApp({
 apiKey:"AIzaSyAm1LI9MY8DJCF6adZJVS8Um2NOVWOHwmg",
 authDomain:"dot-store-9bafa.firebaseapp.com",
@@ -20,6 +20,11 @@ if(!s.exists())return null;
 var d=s.data();
 if(String(d.phone).trim()!=String(phone).trim())return null;
 return d},
+async listOrders(){
+var s=await getDocs(query(collection(db,"orders"),orderBy("time","desc")));
+var a=[];s.forEach(function(x){a.push(x.data())});
+return a},
+async setStatus(id,n){await updateDoc(doc(db,"orders",String(id)),{status:n})},
 async addReview(r){
 r.time=Date.now();
 await addDoc(collection(db,"reviews"),r)},
